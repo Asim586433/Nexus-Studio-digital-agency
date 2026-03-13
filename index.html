@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Studio · digital agency</title>
+    <!-- modern sans‑serif fonts (Inter fallback) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (free) for icons & social -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #1e1f2a;
+            font-family: 'Inter', 'Poppins', system-ui, -apple-system, sans-serif;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* color palette */
+        :root {
+            --white: #ffffff;
+            --light-gray: #f8fafc;
+            --gray-border: #e9edf2;
+            --accent-blue: #2563eb;      /* primary blue */
+            --accent-dark: #1d4ed8;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* header / nav */
+        .navbar {
+            background: var(--white);
+            border-bottom: 1px solid var(--gray-border);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            backdrop-filter: blur(4px);
+            background-color: rgba(255,255,255,0.9);
+        }
+
+        .nav-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.8rem;
+            letter-spacing: -0.02em;
+            color: var(--text-dark);
+        }
+        .logo span {
+            color: var(--accent-blue);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.2rem;
+            font-weight: 500;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            transition: color 0.2s;
+        }
+        .nav-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        /* mobile menu (simple) */
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        /* buttons */
+        .btn {
+            display: inline-block;
+            background: transparent;
+            border: 2px solid var(--accent-blue);
+            padding: 0.7rem 2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            color: var(--accent-blue);
+        }
+        .btn-primary {
+            background: var(--accent-blue);
+            color: white;
+            border: 2px solid var(--accent-blue);
+        }
+        .btn-primary:hover {
+            background: var(--accent-dark);
+            border-color: var(--accent-dark);
+        }
+        .btn-outline:hover {
+            background: var(--accent-blue);
+            color: white;
+        }
+
+        /* section spacing */
+        section {
+            padding: 5rem 0;
+        }
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            color: var(--text-dark);
+        }
+        .section-title.center {
+            text-align: center;
+        }
+
+        /* cards & grids */
+        .grid-3, .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        .grid-4 {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        /* hero area */
+        .hero {
+            padding: 4rem 0 5rem;
+        }
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+        .hero-content {
+            flex: 1 1 400px;
+        }
+        .hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 550px;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .hero-image {
+            flex: 1 1 350px;
+            background: var(--light-gray);
+            border-radius: 32px;
+            padding: 1.5rem;
+            box-shadow: 0 20px 30px -10px rgba(0,0,0,0.05);
+        }
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 24px;
+            display: block;
+        }
+
+        /* client logos */
+        .logos {
+            background: var(--light-gray);
+            padding: 2.5rem 0;
+            border-top: 1px solid var(--gray-border);
+            border-bottom: 1px solid var(--gray-border);
+        }
+        .logo-grid {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            filter: grayscale(1);
+            opacity: 0.8;
+            transition: filter 0.2s;
+        }
+        .logo-grid img {
+            max-height: 45px;
+            width: auto;
+        }
+        .logo-grid:hover {
+            filter: grayscale(0);
+            opacity: 1;
+        }
+
+        /* cards */
+        .service-card, .project-card, .testimonial-card, .blog-card {
+            background: var(--white);
+            border-radius: 28px;
+            padding: 2rem 1.8rem;
+            border: 1px solid var(--gray-border);
+            transition: all 0.2s;
+        }
+        .service-card:hover, .project-card:hover, .blog-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 25px 35px -12px rgba(37,99,235,0.1);
+            border-color: #b9d0f8;
+        }
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--accent-blue);
+            margin-bottom: 1.5rem;
+        }
+        .service-card h3, .project-card h3, .blog-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .project-card {
+            padding: 0 0 1.8rem 0;
+            overflow: hidden;
+        }
+        .project-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 28px 28px 0 0;
+        }
+        .project-card .content {
+            padding: 1.5rem 1.5rem 0.5rem;
+        }
+
+        .testimonial-card {
+            background: var(--light-gray);
+            border: none;
+        }
+        .testimonial-card p {
+            font-size: 1.1rem;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        .testimonial-author span {
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        /* blog section */
+        .blog-card {
+            padding: 1.8rem;
+        }
+        .blog-meta {
+            color: var(--accent-blue);
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        /* CTA */
+        .cta-section {
+            background: var(--accent-blue);
+            color: white;
+            text-align: center;
+            border-radius: 40px;
+            margin: 3rem auto;
+            padding: 4rem 2rem;
+        }
+        .cta-section h2 {
+            font-size: 2.6rem;
+            font-weight: 700;
+            margin-bottom: 1.8rem;
+        }
+        .cta-section .btn {
+            background: white;
+            color: var(--accent-blue);
+            border: 2px solid white;
+            font-size: 1.2rem;
+            padding: 0.9rem 3rem;
+        }
+        .cta-section .btn:hover {
+            background: transparent;
+            color: white;
+        }
+
+        /* footer */
+        .footer {
+            background: var(--light-gray);
+            padding: 3rem 0 2rem;
+            border-top: 1px solid var(--gray-border);
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+        .footer-logo span {
+            color: var(--accent-blue);
+        }
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+        .footer-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .footer-links a:hover {
+            color: var(--accent-blue);
+        }
+        .social-icons i {
+            font-size: 1.8rem;
+            margin-right: 1.2rem;
+            color: var(--text-muted);
+            transition: color 0.2s;
+        }
+        .social-icons i:hover {
+            color: var(--accent-blue);
+        }
+        .copyright {
+            text-align: center;
+            color: var(--text-muted);
+            border-top: 1px solid var(--gray-border);
+            padding-top: 2rem;
+            margin-top: 2rem;
+        }
+
+        /* responsive */
+        @media (max-width: 1024px) {
+            .grid-3, .grid-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* simplified: we keep menu hidden for demo (but links exist) */
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .grid-3, .grid-4 {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .social-icons {
+                justify-content: center;
+            }
+        }
+
+        /* placeholder images unsplash (dummy urls) */
+        .placeholder-img {
+            background-color: #d1d9e8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+        /* dummy blog list */
+        .blog-stub {
+            display: none; /* hide dummy extra pages */
+        }
+
+        /* active page highlight (for demo we don't change) */
+    </style>
+</head>
+<body>
+    <!-- header / navigation -->
+    <nav class="navbar">
+        <div class="container nav-row">
+            <div class="logo">nexus<span>studio</span></div>
+            <div class="nav-links">
+                <a href="#">Home</a>
+                <a href="#">About</a>
+                <a href="#">Services</a>
+                <a href="#">Blog</a>
+                <a href="#">Contact</a>
+            </div>
+            <div class="menu-toggle"><i class="fa-solid fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <h1>We Build Fast, Modern Websites for Growing Businesses</h1>
+                <p>Our team helps startups and companies launch high‑performing websites that convert visitors into customers.</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn btn-primary">Get Started</a>
+                    <a href="#" class="btn btn-outline">View Our Work</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?w=800&auto=format&fit=crop" alt="team working" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- CLIENT LOGOS SECTION -->
+    <section class="logos">
+        <div class="container">
+            <div class="logo-grid">
+                <img src="https://placehold.co/150x50/2563eb/white?text=⏺️⏺️&font=montserrat" alt="client logo dummy 1">
+                <img src="https://placehold.co/150x50/2563eb/white?text=▲▲&font=montserrat" alt="client logo 2">
+                <img src="https://placehold.co/150x50/2563eb/white?text=◼️◼️&font=montserrat" alt="client logo 3">
+                <img src="https://placehold.co/150x50/2563eb/white?text=⬟⬟&font=montserrat" alt="client logo 4">
+                <img src="https://placehold.co/150x50/2563eb/white?text=◉◉&font=montserrat" alt="client logo 5">
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION (3 CARDS) -->
+    <section>
+        <div class="container">
+            <h2 class="section-title center">Our services</h2>
+            <div class="grid-3">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-paint-brush"></i></div>
+                    <h3>Website Design</h3>
+                    <p>Beautiful and user-focused website designs that engage your audience.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-code"></i></div>
+                    <h3>Webflow Development</h3>
+                    <p>Fast, scalable websites built with Webflow — no code, full flexibility.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                    <h3>SEO Optimization</h3>
+                    <p>Improve visibility and rank higher on Google, drive organic traffic.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO / PROJECTS SECTION -->
+    <section style="background: var(--light-gray);">
+        <div class="container">
+            <h2 class="section-title center">Recent projects</h2>
+            <div class="grid-3">
+                <div class="project-card">
+                    <img class="project-img" src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?w=600&auto=format&fit=crop" alt="startup landing">
+                    <div class="content">
+                        <h3>Startup Landing Page</h3>
+                        <p>Designed and developed a high-converting landing page for a SaaS startup.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img class="project-img" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&auto=format&fit=crop" alt="fintech dashboard">
+                    <div class="content">
+                        <h3>Fintech Dashboard</h3>
+                        <p>Interactive data dashboard for a financial analytics company.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img class="project-img" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&auto=format&fit=crop" alt="e‑commerce">
+                    <div class="content">
+                        <h3>E‑commerce Experience</h3>
+                        <p>Modern online store with seamless Webflow CMS integration.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section>
+        <div class="container">
+            <h2 class="section-title center">Client stories</h2>
+            <div class="grid-3">
+                <div class="testimonial-card">
+                    <p>“Working with this team was amazing. Our website is now faster and looks incredible.”</p>
+                    <div class="testimonial-author">— Sarah Johnson <span>Marketing Director</span></div>
+                </div>
+                <div class="testimonial-card">
+                    <p>“They understood our vision and delivered beyond expectations. Traffic increased 40%.”</p>
+                    <div class="testimonial-author">— Michael Chen <span>Founder, BloomTech</span></div>
+                </div>
+                <div class="testimonial-card">
+                    <p>“Professional, creative and fast. Our new Webflow site loads in under a second.”</p>
+                    <div class="testimonial-author">— Elena Foster <span>CEO, Lune Studio</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOG SECTION (3 posts) -->
+    <section style="background: var(--light-gray);">
+        <div class="container">
+            <h2 class="section-title center">Latest insights</h2>
+            <div class="grid-3">
+                <div class="blog-card">
+                    <div class="blog-meta">performance • 5 min read</div>
+                    <h3>10 Tips for Faster Websites</h3>
+                    <p>Core web vitals, image optimization, and caching strategies for 2025.</p>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-meta">development • 4 min read</div>
+                    <h3>Why Webflow is Perfect for Startups</h3>
+                    <p>Speed, flexibility and CMS power — without maintaining servers.</p>
+                </div>
+                <div class="blog-card">
+                    <div class="blog-meta">design • 6 min read</div>
+                    <h3>How Good Design Improves Conversions</h3>
+                    <p>Psychology of color, whitespace and CRO‑friendly layouts.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION SECTION -->
+    <div class="container">
+        <div class="cta-section">
+            <h2>Ready to Build Your Next Website?</h2>
+            <a href="#" class="btn btn-primary" style="background:white; color:var(--accent-blue); border: white;">Start Your Project</a>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo">nexus<span>studio</span></div>
+                    <p style="color:var(--text-muted); margin: 0.8rem 0;">Digital agency based in SF · NYC · remote</p>
+                    <div class="social-icons">
+                        <i class="fa-brands fa-twitter"></i>
+                        <i class="fa-brands fa-linkedin"></i>
+                        <i class="fa-brands fa-instagram"></i>
+                        <i class="fa-brands fa-github"></i>
+                    </div>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 1.2rem;">Pages</h4>
+                    <div class="footer-links">
+                        <a href="#">Home</a>
+                        <a href="#">About</a>
+                        <a href="#">Services</a>
+                        <a href="#">Blog</a>
+                        <a href="#">Contact</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 1.2rem;">Services</h4>
+                    <div class="footer-links">
+                        <a href="#">Web Design</a>
+                        <a href="#">Webflow</a>
+                        <a href="#">SEO</a>
+                        <a href="#">Analytics</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 style="margin-bottom: 1.2rem;">Contact</h4>
+                    <div class="footer-links">
+                        <span>hello@nexus.studio</span>
+                        <span>+1 (415) 555‑0123</span>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                © 2025 Nexus Studio. All rights reserved. Dummy content for demo.
+            </div>
+        </div>
+    </footer>
+
+    <!-- hidden placeholder pages (CMS-style blog structure indication) -->
+    <div style="display: none;">blog posts: 10 Tips for Faster Websites | Why Webflow is Perfect for Startups | How Good Design Improves Conversions — CMS‑ready</div>
+</body>
+</html>
